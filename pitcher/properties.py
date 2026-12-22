@@ -130,7 +130,7 @@ class PitcherSettings(bpy.types.PropertyGroup):
     show_legend: BoolProperty(name="Legend", translation_context=CTX, default=True, update=_redraw)
     opacity: FloatProperty(
         translation_context=CTX,
-        name="Opacity", subtype='FACTOR', min=0.0, max=1.0, default=1.0, update=_redraw,
+        name="Opacity", subtype='FACTOR', min=0.0, max=1.0, default=0.5, update=_redraw,
     )
     shading: FloatProperty(
         translation_context=CTX,
