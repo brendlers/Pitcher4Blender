@@ -56,50 +56,11 @@ Oberfläche › Übersetzung* Deutsch eingestellt und *Oberfläche* (für Toolti
 * **Sculpt Mode:** Pitcher wechselt automatisch zum *Live-Shader*. Die Färbung folgt
   dann jedem Pinselstrich, auch mit Multires und Dyntopo (siehe unten).
 
-## Zwei Methoden
+## Warum? Für was ist das Plugin?
 
-| Methode | Wann | Wie |
-|---------|------|-----|
-| Overlay | Objekt-/Edit-Modus, Solid-Ansicht | eigener GPU-Shader zeichnet eine eingefärbte Kopie des ausgewerteten Meshes |
-| Live-Shader | Sculpt-Modus (oder immer, Methode *Immer Shader*) | Material-Override der View-Layer in der Material-Vorschau; Blender färbt die aktuelle Oberfläche selbst |
-
-Das Overlay funktioniert beim Sculpten nicht, weil Blender dort die Oberfläche direkt zeichnet
-und Geometrieänderungen während des Strichs nicht meldet. Die Kopie wäre dann veraltet.
-
-Für den Live-Shader ändert Pitcher vorübergehend drei Dinge:
-
-* den Material-Override der View-Layer,
-* die Viewport-Schattierung (Solid → Material-Vorschau),
-* bei *Exakte Farben* die Farbtransformation (AgX → Standard), weil AgX die Farben verfälscht.
-
-Alles wird beim Verlassen des Sculpt-Modus, beim Ausschalten und **vor jedem Speichern**
-zurückgesetzt. In der .blend-Datei landet davon nichts. Beim Live-Shader liegt das Druckbett
-für alle Objekte gemeinsam unter dem tiefsten Punkt der Szene. Er wird beim Wechsel in den
-Sculpt-Modus bestimmt.
-
-## Winkel-Konvention
-
-Θ ist der Winkel zwischen der Facetten-Normalen und der Richtung senkrecht nach unten:
-
-| Θ     | Fläche                   | Neigung zur Horizontalen |
-|-------|--------------------------|--------------------------|
-| 0°    | waagerechte Decke        | 0° (schlimmster Überhang) |
-| 45°   | 45°-Überhang             | 45°                      |
-| 90°   | senkrechte Wand          | 90°                      |
-| 180°  | waagerechte Oberseite    | 0° (nach oben)           |
-
-Ein Überhang braucht Support, wenn Θ < Grenzwinkel. Das ist dieselbe Regel wie in den
-Slicern: „Support für Überhänge, deren Neigungswinkel unter dem Schwellwert liegt“.
-Bewertet werden die flachen Dreiecksnormalen des ausgewerteten Meshes
-(inkl. Modifier), also genau die Geometrie, die als STL/3MF exportiert wird.
-
-## Warum kein echtes MatCap?
-
-Ein MatCap färbt nach der Normalen *relativ zur Kamera*. Beim Drehen der Ansicht
-würden die Farben mitwandern, und der Winkel zur Horizontalen ließe sich so nicht
-darstellen. Pitcher zeichnet deshalb mit einem eigenen GPU-Shader, der mit
-Welt-Normalen rechnet. Er nutzt nur eine MatCap-ähnliche Schattierung (Regler
-*Schattierung*), damit die Form lesbar bleibt.
+Während man für 3D Druck modelliert, ist es schön, wenn man Feedback für den Oberflächenwinkel erhält.
+Es gibt son ein sehr schönes Plugin für 3D Druck, allerdings bietet das Plugin keine farbigen Overlays
+und hat auch kein Live-Feedback. Dieses Plugin löst diese Probleme.
 
 ## Hinweise
 
