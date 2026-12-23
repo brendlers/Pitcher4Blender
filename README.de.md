@@ -20,16 +20,16 @@ live im 3D-Viewport, ohne Materialien oder Objekte zu verändern.
 
 Zielversion ist Blender 5.3; das Manifest erlaubt Blender ab 4.2.
 
-* **Als Extension bauen:**
-  ```powershell
-  mkdir dist
-  & "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --factory-startup `
-      --command extension build --source-dir pitcher --output-dir dist
-  ```
-  Die fertige `dist/pitcher-0.1.0.zip` installiert man in Blender über *Bearbeiten › Einstellungen ›
-  Get Extensions › ▾ › Install from Disk…*
-* **Zum Entwickeln:** den Ordner `pitcher` in ein Repository für lokale
-  Extensions legen oder verlinken.
+1. **[pitcher-0.1.0.zip](https://github.com/brendlers/Pitcher4Blender/raw/main/dist/pitcher-0.1.0.zip)** herunterladen.
+2. In Blender *Bearbeiten › Einstellungen › Get Extensions › ▾ › Install from Disk…*
+   öffnen und die heruntergeladene Zip auswählen. Nicht entpacken.
+
+**Zum Entwickeln:** den Ordner `pitcher` in ein Repository für lokale Extensions
+legen oder verlinken. Die Zip neu bauen:
+```powershell
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --factory-startup `
+    --command extension build --source-dir pitcher --output-dir dist
+```
 
 ## Sprache
 

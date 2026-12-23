@@ -2,9 +2,6 @@
 __pycache__/
 *.py[cod]
 
-# Build output (attach the zip to a GitHub release instead)
-dist/
-
 # Blender backups and test files
 *.blend1
 *.blend@

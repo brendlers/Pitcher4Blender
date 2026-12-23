@@ -20,15 +20,16 @@ Colors every triangle of an object by its **slope to the horizontal**, the same 
 
 Pitcher targets Blender 5.3. The manifest allows Blender 4.2 and later.
 
-* **Build as an extension:**
-  ```powershell
-  mkdir dist
-  & "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --factory-startup `
-      --command extension build --source-dir pitcher --output-dir dist
-  ```
-  Install the resulting `dist/pitcher-0.1.0.zip` in Blender via *Edit › Preferences ›
-  Get Extensions › ▾ › Install from Disk…*
-* **For development:** put or link the `pitcher` folder into a local extensions repository.
+1. Download **[pitcher-0.1.0.zip](https://github.com/brendlers/Pitcher4Blender/raw/main/dist/pitcher-0.1.0.zip)**.
+2. In Blender, open *Edit › Preferences › Get Extensions › ▾ › Install from Disk…*
+   and select the downloaded zip. Do not unpack it.
+
+**For development:** put or link the `pitcher` folder into a local extensions repository.
+To rebuild the zip:
+```powershell
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --factory-startup `
+    --command extension build --source-dir pitcher --output-dir dist
+```
 
 ## Language
 
