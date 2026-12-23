@@ -6,6 +6,16 @@ Färbt jedes Dreieck eines Objekts nach seiner **Neigung zur Horizontalen** ein,
 so wie ein 3D-Druck-Slicer (OrcaSlicer, PrusaSlicer) Überhänge bewertet –
 live im 3D-Viewport, ohne Materialien oder Objekte zu verändern.
 
+## Beispiele
+
+**Grenzwinkel verändern** ([MP4](media/threshold-angle.mp4))
+
+![Grenzwinkel verändern](media/threshold-angle.gif)
+
+**Live-Aktualisierung im Sculpt- und Edit-Modus** ([MP4](media/live-update-sculpt-edit.mp4))
+
+![Live-Aktualisierung im Sculpt- und Edit-Modus](media/live-update-sculpt-edit.gif)
+
 ## Installation
 
 Zielversion ist Blender 5.3; das Manifest erlaubt Blender ab 4.2.

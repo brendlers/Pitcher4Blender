@@ -6,6 +6,16 @@ Colors every triangle of an object by its **slope to the horizontal**, the same 
 3D printing slicer (OrcaSlicer, PrusaSlicer) judges overhangs. It works live in the
 3D Viewport and changes no materials or objects.
 
+## Examples
+
+**Changing the threshold angle** ([MP4](media/threshold-angle.mp4))
+
+![Changing the threshold angle](media/threshold-angle.gif)
+
+**Live update in Sculpt and Edit Mode** ([MP4](media/live-update-sculpt-edit.mp4))
+
+![Live update in Sculpt and Edit Mode](media/live-update-sculpt-edit.gif)
+
 ## Installation
 
 Pitcher targets Blender 5.3. The manifest allows Blender 4.2 and later.
